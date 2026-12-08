@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 providers.json.tmp
 .DS_Store
+# Real tfvars stay local; only the example is committed
+*.tfvars
+!hcp-tests/bootstrap/example.tfvars

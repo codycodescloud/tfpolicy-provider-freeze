@@ -2,14 +2,13 @@
   "cutoff": "2026-12-05T00:00:00Z",
   "bulletin": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
   "allowed_namespaces": [
-    "hashicorp",
-    "azure"
+    "hashicorp"
   ],
   "enforcement": {
-    "freeze": "advisory",
-    "source": "advisory",
-    "pinning": "advisory",
-    "unlisted": "advisory"
+    "freeze": "mandatory_overridable",
+    "source": "mandatory_overridable",
+    "pinning": "mandatory_overridable",
+    "unlisted": "mandatory_overridable"
   },
   "providers": [
     {
@@ -126,7 +125,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/aws/versions",
         "https://releases.hashicorp.com/terraform-provider-aws/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     },
     {
       "type": "google",
@@ -218,7 +217,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/google/versions",
         "https://releases.hashicorp.com/terraform-provider-google/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     },
     {
       "type": "azurerm",
@@ -290,7 +289,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/azurerm/versions",
         "https://releases.hashicorp.com/terraform-provider-azurerm/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     },
     {
       "type": "azuread",
@@ -311,7 +310,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/azuread/versions",
         "https://releases.hashicorp.com/terraform-provider-azuread/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     },
     {
       "type": "vault",
@@ -355,7 +354,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/vault/versions",
         "https://releases.hashicorp.com/terraform-provider-vault/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     },
     {
       "type": "tfe",
@@ -429,25 +428,7 @@
         "https://registry.terraform.io/v1/providers/hashicorp/tfe/versions",
         "https://releases.hashicorp.com/terraform-provider-tfe/index.json"
       ],
-      "verified_at": "2026-12-08T01:00:46Z"
-    },
-    {
-      "type": "azapi",
-      "namespace": "azure",
-      "github": "Azure/terraform-provider-azapi",
-      "tier": "watch",
-      "status": "verified",
-      "cap": "2.14.0",
-      "cap_released_at": "2026-11-17T03:14:33Z",
-      "blocked_versions": [],
-      "registry_only": [],
-      "near_cutoff": [],
-      "evidence": [
-        "https://github.com/Azure/terraform-provider-azapi/releases/tag/v2.14.0",
-        "https://api.github.com/repos/Azure/terraform-provider-azapi/releases",
-        "https://registry.terraform.io/v1/providers/azure/azapi/versions"
-      ],
-      "verified_at": "2026-12-08T01:00:46Z"
+      "verified_at": "2026-12-08T21:39:04Z"
     }
   ]
 }

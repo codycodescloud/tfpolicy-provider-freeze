@@ -179,7 +179,7 @@ def policy_file(m, unverified):
         else:
             msg = ("%s is frozen at <= %s (released %s) after HCSEC-2026-64. Resolved version: ${local.shown}. "
                    "Versions published on or after %s, prereleases and listed backports are not allowed. See %s "
-                   "and the README for the exception process." % (p["type"], p["cap"], released, m["cutoff"][:10], bulletin))
+                   "and the README for the exception process." % (p["type"], p["cap"], released, (p.get("cutoff") or m["cutoff"])[:10], bulletin))
         w('    error_message = "%s"' % msg)
         w("  }")
         w("}")

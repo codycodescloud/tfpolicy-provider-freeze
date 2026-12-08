@@ -44,13 +44,6 @@ terraform {
       source  = "hashicorp/vault"
       version = "= 5.14.0"
     }
-
-    # source layer: namespace "azure" is on the allowlist
-    # freeze layer (watch tier): at or below the precautionary cap, advisory only
-    azapi = {
-      source  = "azure/azapi"
-      version = "= 2.14.0"
-    }
   }
 }
 
