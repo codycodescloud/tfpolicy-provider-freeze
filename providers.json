@@ -1,0 +1,114 @@
+{
+  "cutoff": "2026-12-05T00:00:00Z",
+  "bulletin": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+  "allowed_namespaces": [
+    "hashicorp",
+    "azure"
+  ],
+  "enforcement": {
+    "freeze": "advisory",
+    "source": "advisory",
+    "pinning": "advisory",
+    "unlisted": "advisory"
+  },
+  "providers": [
+    {
+      "type": "aws",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-aws",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "google",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-google",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "azurerm",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-azurerm",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "azuread",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-azuread",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "vault",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-vault",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "tfe",
+      "namespace": "hashicorp",
+      "github": "hashicorp/terraform-provider-tfe",
+      "tier": "frozen",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    },
+    {
+      "type": "azapi",
+      "namespace": "azure",
+      "github": "Azure/terraform-provider-azapi",
+      "tier": "watch",
+      "status": "unverified",
+      "cap": null,
+      "cap_released_at": null,
+      "blocked_versions": [],
+      "registry_only": [],
+      "near_cutoff": [],
+      "evidence": [],
+      "verified_at": null
+    }
+  ]
+}
