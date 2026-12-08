@@ -314,15 +314,16 @@ def check_hand_written(m):
 # ------------------------------------------------------------ README caps table
 
 def caps_table(m):
-    rows = ["| Provider | Tier | Cap | Cap published (UTC) | Status | Blocked backports | Evidence |",
-            "|---|---|---|---|---|---|---|"]
+    rows = ["| Provider | Tier | Cap | Cap published (UTC) | Status | Blocked backports | Near cutoff (48h) | Evidence |",
+            "|---|---|---|---|---|---|---|---|"]
     for p in m["providers"]:
         status = p["status"] if p["status"] == "verified" else "**UNVERIFIED**"
         ev = "[GitHub release](%s)" % p["evidence"][0] if p["evidence"] else "none"
-        rows.append("| `%s/%s` | %s | %s | %s | %s | %s | %s |" % (
+        near = ", ".join("**%s**" % n["version"] for n in p["near_cutoff"]) or "none"
+        rows.append("| `%s/%s` | %s | %s | %s | %s | %s | %s | %s |" % (
             p["namespace"], p["type"], p["tier"], p["cap"] or "**none**",
             (p["cap_released_at"] or "-").replace("T", " ").replace("Z", ""), status,
-            ", ".join(p["blocked_versions"]) or "none", ev))
+            ", ".join(p["blocked_versions"]) or "none", near, ev))
     return "\n".join(rows)
 
 
