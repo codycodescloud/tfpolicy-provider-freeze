@@ -1,0 +1,13 @@
+# Local tfpolicy binaries and downloads
+tfpolicy
+tfpolicy_*.zip
+tfpolicy_*_SHA256SUMS*
+# Terraform working files (the examples are never initialised, but just in case)
+.terraform/
+*.tfstate
+*.tfstate.*
+# Python
+__pycache__/
+*.pyc
+providers.json.tmp
+.DS_Store
