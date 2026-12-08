@@ -17,8 +17,9 @@ provider "aws" "hashicorp_namespace" {
   }
 }
 
-# pass: Azure namespace (azapi is published by Microsoft under "azure")
+# fail: the "azure" namespace is not on the list (azure/azapi was dropped from the freeze)
 provider "azapi" "azure_namespace" {
+  expect_failure = true
   meta = {
     source    = "registry.terraform.io/azure/azapi"
     namespace = "azure"

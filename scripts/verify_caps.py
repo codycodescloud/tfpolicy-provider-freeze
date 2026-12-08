@@ -15,6 +15,9 @@ For each provider:
   blocked_versions stable releases published at or after the cutoff with a version below the cap
                    (backports that a plain "<= cap" constraint would allow)
   near_cutoff      stable releases published in the 48 hours before the cutoff (for human review)
+
+A provider entry may carry its own "cutoff" to freeze it earlier than the global cutoff, for
+example to exclude a release published just before the global cutoff. It can only be earlier.
   registry_only    versions at or below the cap that the Terraform Registry serves but GitHub has
                    no release for. Mostly old versions from before the project used GitHub
                    releases. Not blocked automatically; --check reports any new entry as drift,
@@ -182,6 +185,7 @@ def main():
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="update providers.json")
     mode.add_argument("--check", action="store_true", help="exit 1 if providers.json disagrees with fresh data")
+    ap.add_argument("--provider", metavar="TYPE", help="only this provider type; others are left unchanged")
     args = ap.parse_args()
 
     with open(MANIFEST) as f:
@@ -192,9 +196,20 @@ def main():
     drift, failures, updated = [], [], []
     for p in sorted(manifest["providers"], key=lambda p: (p["namespace"], p["type"])):
         name = "%s/%s" % (p["namespace"], p["type"])
-        print("== %s (%s)" % (name, p["github"]))
+        if args.provider and p["type"] != args.provider:
+            updated.append(p)
+            continue
+        own_cutoff = cutoff
+        if p.get("cutoff"):
+            own_cutoff = parse_time(p["cutoff"])
+            if own_cutoff > cutoff:
+                print("== %s\n  ERROR: provider cutoff %s is later than the global cutoff" % (name, p["cutoff"]))
+                failures.append(name)
+                updated.append(p)
+                continue
+        print("== %s (%s)%s" % (name, p["github"], "  [own cutoff %s]" % p["cutoff"] if p.get("cutoff") else ""))
         try:
-            fresh = analyse(p, cutoff)
+            fresh = analyse(p, own_cutoff)
         except FetchError as e:
             print("  ERROR: %s" % e)
             failures.append(name)

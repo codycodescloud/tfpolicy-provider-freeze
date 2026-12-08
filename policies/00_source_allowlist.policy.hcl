@@ -5,7 +5,7 @@
 # scripts/generate.py --check fails if they differ.
 
 locals {
-  allowed_namespaces = ["azure", "hashicorp"]
+  allowed_namespaces = ["hashicorp"]
 }
 
 provider_policy "*" "allowed_sources" {

@@ -18,10 +18,6 @@ policy {
       source  = "hashicorp/aws"
       version = "= 6.75.0"
     }
-    azapi = {
-      source  = "azure/azapi"
-      version = "= 2.14.0"
-    }
     azuread = {
       source  = "hashicorp/azuread"
       version = "= 3.10.0"
@@ -53,29 +49,6 @@ locals {
   # HashiCorp providers that have a freeze block below. Any other hashicorp/* provider is
   # caught by hashicorp_unlisted.
   frozen_types = ["aws", "azuread", "azurerm", "google", "tfe", "vault"]
-}
-
-# WATCH tier: azure/azapi is signed by its own publisher, not HashiCorp. The cap is
-# precautionary and always advisory, whatever enforcement.freeze says.
-# Cap 2.14.0, published 2026-11-17T03:14:33Z. Evidence: https://github.com/Azure/terraform-provider-azapi/releases/tag/v2.14.0
-provider_policy "*" "freeze_azure_azapi" {
-  enforcement_level = "advisory"
-  # Match on namespace and type, not on the block label or meta.source: the local name in
-  # required_providers is chosen by the user, and a lookalike from another namespace must not
-  # be treated as the real provider.
-  filter = meta.namespace == "azure" && meta.type == "azapi"
-
-  locals {
-    # meta.version is null when no version is resolved. Guard it before calling
-    # core::semverconstraint, and never interpolate it directly into a message.
-    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 2.14.0") : false
-    shown   = meta.version != null ? meta.version : "(no version)"
-  }
-
-  enforce {
-    condition     = local.allowed
-    error_message = "azure/azapi is capped at <= 2.14.0 (released 2026-11-17) as a precaution after HCSEC-2026-64; it is not HashiCorp-signed, so this is advisory only. Resolved version: ${local.shown}. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README."
-  }
 }
 
 # Cap 6.75.0, published 2026-12-03T20:03:06Z. Evidence: https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.75.0
