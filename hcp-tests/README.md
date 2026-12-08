@@ -48,6 +48,25 @@ Each case declares its providers in `required_providers`, and gives each one a `
 
 Cases 03 and 04 answered what `meta.version` holds in a real run (README section 15, item 1): **the resolved version**. `~> 5.15.0` is judged as 5.15.0 and passes everywhere; no version is judged as 5.16.0, so it passes on `main`, aws and gcp, and only `freeze_hashicorp_azurerm` fails on the azure branch.
 
+### Results: 2026-12-08 (`codycodes-tfpolicy`, free plan, tfpolicy 0.5.0, Terraform 1.17.3)
+
+Fifteen plan-only runs, five per test branch. **Every result matched the table above.**
+
+| Case | `test/azure-exclude-latest` | `test/aws-exclude-latest` | `test/gcp-exclude-latest` |
+|---|---|---|---|
+| `01-all-previous` | 9 passed | 9 passed | 9 passed |
+| `02-all-latest` | **2 failed**: `freeze_hashicorp_azurerm` ("Resolved version: 5.16.0"), `freeze_hashicorp_azuread` ("Resolved version: 3.10.0"); 7 passed | **1 failed**: `freeze_hashicorp_aws` ("Resolved version: 6.75.0"); 8 passed | **1 failed**: `freeze_hashicorp_google` ("Resolved version: 8.12.0"); 8 passed |
+| `03-azurerm-tilde` | 9 passed | 9 passed | 9 passed |
+| `04-azurerm-unpinned` | **1 failed**: `freeze_hashicorp_azurerm` ("Resolved version: 5.16.0") | 9 passed | 9 passed |
+| `05-unlisted-random` | **1 failed**: `hashicorp_unlisted` | same | same |
+
+Every run's status was **Errored**, for two different reasons:
+
+- **01 to 04: provider authentication, after the policies ran.** For example azurerm "unable to build authorizer", google "neither `credentials` nor `access_token` was set". HCP marks those policy evaluations "canceled", but the results above were already recorded. Expected: these workspaces have no cloud credentials on purpose.
+- **05: the policy itself.** Its plan succeeded ("Plan: 0 to add, 0 to change, 0 to destroy"), then `hashicorp_unlisted` failed at `mandatory_overridable`. A plan-only run cannot be overridden (`is-overridable: false`), so the run errored. This is the freeze stopping a run, as intended.
+
+To get clean statuses for 01 to 04, give the workspaces read-only cloud access through HCP Terraform **dynamic provider credentials** (OIDC: short-lived, nothing stored). Not set up here.
+
 ### Why the cases look like this
 
 Measured on `codycodes-tfpolicy` (free plan) on 2026-12-08, with a throwaway probe workspace and an always-failing plan-stage `resource_policy`:
