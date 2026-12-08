@@ -32,7 +32,9 @@ git commit -am "test: exclude the latest <name>"
 
 ## Cases
 
-Each case is a configuration with only `required_providers`: no provider blocks, no resources, no credentials. A plan installs the providers and changes nothing. All policies are `mandatory_overridable` (the default in `providers.json`). In a plan-only run a failure is reported in the policy evaluation; in a normal run it would stop the run until someone overrides it.
+Each case declares its providers in `required_providers`, and gives each one a `provider` block and one resource with `count = 0` (see [Why the cases look like this](#why-the-cases-look-like-this)). No instance is ever planned, so nothing can be created, and no credentials are used.
+
+**Expect most runs to end as "Errored"** with a provider authentication error (for example azurerm's "unable to build authorizer", or aws's "no valid credential sources"). That comes *after* the policy evaluation, which is what these tests read; it is not a failed test. `05-unlisted-random` finishes cleanly because random needs no configuration. All policies are `mandatory_overridable` (the default in `providers.json`). In a plan-only run a failure is reported in the policy evaluation; in a normal run it would stop the run until someone overrides it.
 
 | Case | `required_providers` | `main` | `test/aws-exclude-latest` | `test/azure-exclude-latest` | `test/gcp-exclude-latest` |
 |---|---|---|---|---|---|
@@ -44,10 +46,23 @@ Each case is a configuration with only `required_providers`: no provider blocks,
 
 `02-all-latest` is the main test. A failure reads, for example, "aws is frozen at <= 6.74.0 ... Resolved version: 6.75.0".
 
-The diagnostics answer what `meta.version` holds in a real run (README section 15, item 1):
+Cases 03 and 04 answered what `meta.version` holds in a real run (README section 15, item 1): **the resolved version**. `~> 5.15.0` is judged as 5.15.0 and passes everywhere; no version is judged as 5.16.0, so it passes on `main`, aws and gcp, and only `freeze_hashicorp_azurerm` fails on the azure branch.
 
-- **03** (`~> 5.15.0`, which resolves to 5.15.0): all pass means `meta.version` is the resolved version. An evaluation error in the freeze policy means it is the constraint string as written.
-- **04** (no version, which resolves to 5.16.0): `require_resolved_version` *and* the azurerm freeze failing means `meta.version` is null when no version is specified (the docs' wording). Otherwise it is the resolved version: then nothing fails on `main`, aws and gcp, and only `freeze_hashicorp_azurerm` fails on the azure branch.
+### Why the cases look like this
+
+Measured on `codycodes-tfpolicy` (free plan) on 2026-12-08, with a throwaway probe workspace and an always-failing plan-stage `resource_policy`:
+
+| Probe configuration | Policies evaluated |
+|---|---|
+| `required_providers` only (the first version of these cases) | 0: every run "passed" with nothing checked |
+| plus `provider "random" {}`, no resources | 0 |
+| azurerm provider function in an output | 0 |
+| azurerm resource with `count = 0`, no `provider` block | none: the run stopped at validation (`features` is required) |
+| **`provider` block + `count = 0` resource** | **all 9**, and the freeze failed azurerm 5.16.0 |
+
+Why: provider policies are meant to run at the **setup** stage (initialization), which needs the organization entitlement `tf-policy-init-enforcement`. The free plan does not have it, so the policies only run at the **plan** stage, and there they only see providers that the plan uses. A resource makes the provider part of the plan; `count = 0` does that without planning anything. The `provider` block is there because some providers fail validation without one; the placeholder values let validation pass and then fail authentication harmlessly. HCP records the policy results before that error.
+
+What this means for the freeze on the free plan: a blocked version is still **downloaded** by `terraform init` before the plan-stage policy fails the run. See README section 12, Limits.
 
 The same expectations are proven locally with mocks on each branch: `tfpolicy test --policies=policies/ --tests=tests/` generates an `above_cap_*` mock one version above every cap.
 
@@ -66,6 +81,8 @@ The policy set is always `tfe_policy_set` with `kind = "tfpolicy"`. The variable
 | `vcs` | HCP pulls `policies/` from the repo branch on every push | yes | **refused** (limit 0) | expected to work (unverified: which tiers) | expected to work (unverified) |
 | `slug` | `terraform apply` tars `../../policies` (`tfe_slug`) and uploads it | yes | **refused** (limit 0) | expected to work (unverified) | expected to work (unverified) |
 | `ids` | existing policies, by `pol-` id; their code is uploaded with tfctl | no | **works**: this org uses it | works | works |
+
+Separately from where the files come from: the free plan has no **setup-stage** enforcement (`tf-policy-init-enforcement: false`), so provider policies run at the plan stage only. See [Why the cases look like this](#why-the-cases-look-like-this).
 
 Why:
 

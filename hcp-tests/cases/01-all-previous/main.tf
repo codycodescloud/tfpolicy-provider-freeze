@@ -1,6 +1,9 @@
-# HCP Terraform policy test case. See hcp-tests/README.md.
-# No provider blocks and no resources: a plan installs the providers (after the setup-time
-# policy check) and changes nothing. No credentials are needed.
+# HCP Terraform policy test case. See hcp-tests/README.md ("Why the cases look like this").
+# Provider policies only see a provider that the plan actually uses, so each provider below
+# has a provider block and one resource with count = 0. count = 0 means no instance is ever
+# planned, so nothing can be created. The provider blocks hold obvious placeholders (all-zero
+# IDs, .invalid hosts), never credentials: the run is expected to stop with a provider
+# authentication error AFTER the policy evaluation, which is what this test reads.
 
 # Every frozen provider at the release before its latest (Terraform Registry, 2026-12-08).
 # The control for 02-all-latest.
@@ -34,4 +37,69 @@ terraform {
       version = "= 0.83.0"
     }
   }
+}
+
+# ---- use each provider (see the header)
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_s3_bucket" "probe" {
+  count  = 0
+  bucket = "tfpolicy-probe"
+}
+
+provider "google" {
+  project = "tfpolicy-probe"
+  region  = "us-central1"
+}
+
+resource "google_storage_bucket" "probe" {
+  count    = 0
+  name     = "tfpolicy-probe"
+  location = "US"
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id                 = "00000000-0000-0000-0000-000000000000"
+  tenant_id                       = "00000000-0000-0000-0000-000000000000"
+  resource_provider_registrations = "none"
+}
+
+resource "azurerm_resource_group" "probe" {
+  count    = 0
+  name     = "tfpolicy-probe"
+  location = "westus2"
+}
+
+provider "azuread" {
+  tenant_id = "00000000-0000-0000-0000-000000000000"
+}
+
+resource "azuread_group" "probe" {
+  count            = 0
+  display_name     = "tfpolicy-probe"
+  security_enabled = true
+}
+
+provider "vault" {
+  address = "https://vault.invalid:8200"
+}
+
+resource "vault_policy" "probe" {
+  count  = 0
+  name   = "tfpolicy-probe"
+  policy = ""
+}
+
+provider "tfe" {
+  hostname = "tfe.invalid"
+}
+
+resource "tfe_project" "probe" {
+  count        = 0
+  name         = "tfpolicy-probe"
+  organization = "tfpolicy-probe"
 }
