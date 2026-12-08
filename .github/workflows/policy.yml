@@ -1,0 +1,50 @@
+name: policy
+
+on:
+  pull_request:
+    paths:
+      - "policies/**"
+      - "tests/**"
+      - "providers.json"
+      - "scripts/**"
+      - "README.md"
+      - ".github/workflows/policy.yml"
+
+permissions:
+  contents: read
+
+env:
+  # Pinned tfpolicy build. 0.5.0 was published 2026-10-15, before the 2026-12-05 cutoff.
+  # The SHA-256 comes from tfpolicy_0.5.0_SHA256SUMS and was checked when this repo was built.
+  # releases.hashicorp.com is run by the party under investigation, so the hash is pinned here
+  # instead of being trusted at download time.
+  TFPOLICY_VERSION: "0.5.0"
+  TFPOLICY_SHA256: "bee5d7e83e196c853bbb7eb46b39a0646d6b044eb1b6dc1fdfaf3a9c9eb6f6df" # linux_amd64
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generated files are up to date
+        run: python3 scripts/generate.py --check
+
+      - name: Install tfpolicy (pinned version and SHA-256)
+        run: |
+          set -euo pipefail
+          zip="tfpolicy_${TFPOLICY_VERSION}_linux_amd64.zip"
+          curl -sSfLO "https://releases.hashicorp.com/tfpolicy/${TFPOLICY_VERSION}/${zip}"
+          echo "${TFPOLICY_SHA256}  ${zip}" | sha256sum --check --strict
+          unzip -q "${zip}" tfpolicy -d "${RUNNER_TEMP}/tfpolicy"
+          echo "${RUNNER_TEMP}/tfpolicy" >> "${GITHUB_PATH}"
+
+      # tfpolicy downloads each provider in required_providers to read its schema. They are
+      # pinned with "=" to the verified caps in policies/20_provider_freeze.policy.hcl, so
+      # nothing published after the cutoff is fetched.
+      - name: tfpolicy validate
+        run: tfpolicy validate --policies=policies/
+
+      - name: tfpolicy test
+        run: tfpolicy test --policies=policies/ --tests=tests/
