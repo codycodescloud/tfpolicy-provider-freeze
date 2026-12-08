@@ -11,7 +11,7 @@ locals {
 provider_policy "*" "allowed_sources" {
   # ENFORCEMENT LEVEL: must equal enforcement.source in providers.json (generate.py --check
   # compares them). Promote advisory -> mandatory_overridable -> mandatory by reviewed PR.
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
 
   # Match on meta.namespace rather than parsing meta.source. The docs show meta.source as
   # "registry.terraform.io/hashicorp/aws", but a test cannot confirm that (mocks are not

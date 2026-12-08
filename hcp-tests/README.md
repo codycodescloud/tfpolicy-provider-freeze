@@ -32,7 +32,7 @@ git commit -am "test: exclude the latest <name>"
 
 ## Cases
 
-Each case is a configuration with only `required_providers`: no provider blocks, no resources, no credentials. A plan installs the providers and changes nothing. All policies are `advisory`, so a failure shows as a warning and the run continues.
+Each case is a configuration with only `required_providers`: no provider blocks, no resources, no credentials. A plan installs the providers and changes nothing. All policies are `mandatory_overridable` (the default in `providers.json`). In a plan-only run a failure is reported in the policy evaluation; in a normal run it would stop the run until someone overrides it.
 
 | Case | `required_providers` | `main` | `test/aws-exclude-latest` | `test/azure-exclude-latest` | `test/gcp-exclude-latest` |
 |---|---|---|---|---|---|
@@ -82,11 +82,13 @@ Why:
    ORG=codycodes-tfpolicy
    for f in 00_source_allowlist 10_require_resolved_version 20_provider_freeze; do
      id=$(tfctl api /organizations/$ORG/policies -X POST --jq .data.id -i \
-       "{\"data\":{\"type\":\"policies\",\"attributes\":{\"name\":\"$f\",\"kind\":\"tfpolicy\",\"enforcement-level\":\"advisory\"}}}")
+       "{\"data\":{\"type\":\"policies\",\"attributes\":{\"name\":\"$f\",\"kind\":\"tfpolicy\",\"enforcement-level\":\"mandatory_overridable\"}}}")
      tfctl api /policies/$id/upload -X PUT -H 'Content-Type: application/octet-stream' -i - < policies/$f.policy.hcl
      echo "$f $id"
    done
    ```
+
+   Keep the API's `enforcement-level` the same as the `enforcement_level` in the file. Which one HCP uses for an individually managed tfpolicy policy is not documented in what this repo checked. Change it with `tfctl api /policies/<pol-id> -X PATCH -i '{"data":{"type":"policies","attributes":{"enforcement-level":"mandatory_overridable"}}}'`.
 
 2. Put the three `pol-` ids in a tfvars file. [`bootstrap/codycodes-tfpolicy.tfvars`](bootstrap/codycodes-tfpolicy.tfvars) is this org's (ids only, no secrets).
 

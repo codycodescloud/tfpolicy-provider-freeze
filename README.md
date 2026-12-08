@@ -48,7 +48,7 @@ One generated block, with its real cap:
 
 ```hcl
 provider_policy "*" "freeze_hashicorp_azurerm" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   filter = meta.namespace == "hashicorp" && meta.type == "azurerm"
 
   locals {
@@ -171,9 +171,9 @@ These are UI steps, from the [VCS policy set page](https://developer.hashicorp.c
 7. **Scope.** Policies can be enforced globally (with optional exclusions), on selected projects, workspaces and Stacks, or on workspaces matching **tags** (And/Or). Start with **one workspace**; see [Rollout plan](#8-rollout-plan).
 8. **VCS branch:** `main`. **Policies path:** `policies/`.
 9. Click **Create policy set**.
-10. **Enforcement level** is not set in the UI for Terraform policy. Each policy carries its own `enforcement_level` in code (`advisory`, `mandatory_overridable`, `mandatory`), which here is driven by `providers.json`. Everything ships as `advisory`.
+10. **Enforcement level** is not set in the UI for Terraform policy. Each policy carries its own `enforcement_level` in code (`advisory`, `mandatory_overridable`, `mandatory`), which here is driven by `providers.json`. Everything ships as **`mandatory_overridable`**: a failure stops the run until someone with override permission lets it continue (see [Exceptions](#9-exceptions)).
 11. **Run a plan** in a workspace in scope. Provider policies run during initialization, before providers are installed.
-12. **Read the result** in the run's policy evaluation section. Advisory failures show as warnings and the run continues. A failure includes the `error_message`, for example `azurerm is frozen at <= 5.16.0 ... Resolved version: 5.17.0`.
+12. **Read the result** in the run's policy evaluation section. A `mandatory_overridable` failure stops the run at the policy check, where an authorized user can override it; an `advisory` failure would only warn. A failure includes the `error_message`, for example `azurerm is frozen at <= 5.16.0 ... Resolved version: 5.17.0`.
 
 **Managing the policy set as code (`tfe_policy_set`).** The `hashicorp/tfe` 0.84.0 docs (the frozen cap) document `kind = "tfpolicy"`. With that kind, `agent_enabled` and `overridable` must be omitted, and `policy_tool_version` defaults to `latest`. Pin it, or HCP will evaluate with whatever tfpolicy is newest during the freeze. `hcp-tests/bootstrap/main.tf` is a working example (policy set plus test workspaces), applied to a real org on 2026-12-08. Two limits: tfe 0.84.0's `tfe_policy` does not accept `kind = "tfpolicy"`, so single tfpolicy policies can't be Terraform resources; and the HCP Terraform free plan allows 0 *versioned* policy sets (VCS or uploaded), so on the free plan the policy files are uploaded with tfctl and the set points at them by id. [`hcp-tests/README.md`](hcp-tests/README.md#what-can-be-code-and-where) has the table for free, paid and Terraform Enterprise.
 
@@ -182,16 +182,17 @@ These are UI steps, from the [VCS policy set page](https://developer.hashicorp.c
 Each layer is staged **independently** through `enforcement` in `providers.json`:
 
 ```json
-"enforcement": { "freeze": "advisory", "source": "advisory", "pinning": "advisory", "unlisted": "advisory" }
+"enforcement": { "freeze": "mandatory_overridable", "source": "mandatory_overridable", "pinning": "mandatory_overridable", "unlisted": "mandatory_overridable" }
 ```
 
 `freeze` and `unlisted` are applied by the generator. `source` and `pinning` are set by hand in `00_` and `10_`, and `generate.py --check` fails if they don't match `providers.json`.
 
-1. **Advisory, one workspace.** Attach the policy set to a single workspace you own. Run a plan and read the warnings.
-2. **Advisory, one project**, then **advisory, organization-wide**. Collect warnings for a few days.
+The default is **`mandatory_overridable`** for all four layers (changed from `advisory` on 2026-12-08): a violation stops the run, and an approver can override it. For a gentler start, set a layer to `advisory` in `providers.json`, re-run `scripts/generate.py`, and for `source`/`pinning` edit the line in `00_`/`10_`.
+
+1. **One workspace.** Attach the policy set to a single workspace you own. Run a plan and read the results.
+2. **One project**, then **organization-wide** (`global = true` on `tfe_policy_set`). Expect overrides at first: every run that trips a layer waits for an approver. If that is too disruptive, drop that layer to `advisory` while you clean up.
 3. **Fix stragglers.** Unpinned providers (pinning layer), unknown namespaces (source layer), versions above a cap (freeze layer), HashiCorp providers not in `providers.json` (unlisted layer: add them, see [Maintaining caps](#10-maintaining-caps)).
-4. **Promote one layer at a time** to `mandatory_overridable` with a reviewed pull request that changes `providers.json`, re-runs `scripts/generate.py` and, for `source`/`pinning`, edits the `enforcement_level` line in `00_`/`10_`. A sensible order: `freeze`, then `unlisted`, then `pinning`, then `source`.
-5. Promote to `mandatory` once overrides are rare and understood.
+4. **Promote one layer at a time** to `mandatory` once its overrides are rare and understood, with a reviewed pull request that changes `providers.json`, re-runs `scripts/generate.py` and, for `source`/`pinning`, edits the `enforcement_level` line in `00_`/`10_`. A sensible order: `freeze`, then `unlisted`, then `pinning`, then `source`. The HCP Terraform free plan allows 1 mandatory policy (`policy-mandatory-enforcement-limit`); it accepted all three policies as `mandatory_overridable` (2026-12-08).
 
 ## 9. Exceptions
 

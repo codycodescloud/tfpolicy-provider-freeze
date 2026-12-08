@@ -5,10 +5,10 @@
     "hashicorp"
   ],
   "enforcement": {
-    "freeze": "advisory",
-    "source": "advisory",
-    "pinning": "advisory",
-    "unlisted": "advisory"
+    "freeze": "mandatory_overridable",
+    "source": "mandatory_overridable",
+    "pinning": "mandatory_overridable",
+    "unlisted": "mandatory_overridable"
   },
   "providers": [
     {

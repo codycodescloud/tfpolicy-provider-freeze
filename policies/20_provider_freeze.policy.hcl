@@ -53,7 +53,7 @@ locals {
 
 # Cap 6.75.0, published 2026-12-03T20:03:06Z. Evidence: https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.75.0
 provider_policy "*" "freeze_hashicorp_aws" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -74,7 +74,7 @@ provider_policy "*" "freeze_hashicorp_aws" {
 
 # Cap 3.10.0, published 2026-09-24T14:34:26Z. Evidence: https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0
 provider_policy "*" "freeze_hashicorp_azuread" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -95,7 +95,7 @@ provider_policy "*" "freeze_hashicorp_azuread" {
 
 # Cap 5.16.0, published 2026-12-03T17:09:09Z. Evidence: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0
 provider_policy "*" "freeze_hashicorp_azurerm" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -116,7 +116,7 @@ provider_policy "*" "freeze_hashicorp_azurerm" {
 
 # Cap 8.12.0, published 2026-11-17T19:43:15Z. Evidence: https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.12.0
 provider_policy "*" "freeze_hashicorp_google" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -137,7 +137,7 @@ provider_policy "*" "freeze_hashicorp_google" {
 
 # Cap 0.84.0, published 2026-11-12T20:00:02Z. Evidence: https://github.com/hashicorp/terraform-provider-tfe/releases/tag/v0.84.0
 provider_policy "*" "freeze_hashicorp_tfe" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -158,7 +158,7 @@ provider_policy "*" "freeze_hashicorp_tfe" {
 
 # Cap 5.14.0, published 2026-11-24T14:19:35Z. Evidence: https://github.com/hashicorp/terraform-provider-vault/releases/tag/v5.14.0
 provider_policy "*" "freeze_hashicorp_vault" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
   # required_providers is chosen by the user, and a lookalike from another namespace must not
   # be treated as the real provider.
@@ -179,7 +179,7 @@ provider_policy "*" "freeze_hashicorp_vault" {
 
 # Default deny: a HashiCorp provider with no entry in providers.json has no verified cap.
 provider_policy "*" "hashicorp_unlisted" {
-  enforcement_level = "advisory"
+  enforcement_level = "mandatory_overridable"
   filter            = meta.namespace == "hashicorp" && !core::contains(local.frozen_types, meta.type)
 
   enforce {
