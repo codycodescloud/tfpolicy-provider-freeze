@@ -17,8 +17,9 @@
       "github": "hashicorp/terraform-provider-aws",
       "tier": "frozen",
       "status": "verified",
-      "cap": "6.75.0",
-      "cap_released_at": "2026-12-03T20:03:06Z",
+      "cutoff": "2026-12-03T00:00:00Z",
+      "cap": "6.74.0",
+      "cap_released_at": "2026-11-23T23:04:00Z",
       "blocked_versions": [],
       "registry_only": [
         "0.1.0",
@@ -113,19 +114,14 @@
         "2.21.0",
         "2.21.1"
       ],
-      "near_cutoff": [
-        {
-          "version": "6.75.0",
-          "published_at": "2026-12-03T20:03:06Z"
-        }
-      ],
+      "near_cutoff": [],
       "evidence": [
-        "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.75.0",
+        "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.74.0",
         "https://api.github.com/repos/hashicorp/terraform-provider-aws/releases",
         "https://registry.terraform.io/v1/providers/hashicorp/aws/versions",
         "https://releases.hashicorp.com/terraform-provider-aws/index.json"
       ],
-      "verified_at": "2026-12-08T21:39:04Z"
+      "verified_at": "2026-12-08T21:26:42Z"
     },
     {
       "type": "google",

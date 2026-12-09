@@ -16,7 +16,7 @@ policy {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "= 6.75.0"
+      version = "= 6.74.0"
     }
     azuread = {
       source  = "hashicorp/azuread"
@@ -51,7 +51,7 @@ locals {
   frozen_types = ["aws", "azuread", "azurerm", "google", "tfe", "vault"]
 }
 
-# Cap 6.75.0, published 2026-12-03T20:03:06Z. Evidence: https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.75.0
+# Cap 6.74.0, published 2026-11-23T23:04:00Z. Evidence: https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.74.0
 provider_policy "*" "freeze_hashicorp_aws" {
   enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
@@ -62,13 +62,13 @@ provider_policy "*" "freeze_hashicorp_aws" {
   locals {
     # meta.version is null when no version is resolved. Guard it before calling
     # core::semverconstraint, and never interpolate it directly into a message.
-    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 6.75.0") : false
+    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 6.74.0") : false
     shown   = meta.version != null ? meta.version : "(no version)"
   }
 
   enforce {
     condition     = local.allowed
-    error_message = "aws is frozen at <= 6.75.0 (released 2026-12-03) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-05, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
+    error_message = "aws is frozen at <= 6.74.0 (released 2026-11-23) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-03, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
   }
 }
 

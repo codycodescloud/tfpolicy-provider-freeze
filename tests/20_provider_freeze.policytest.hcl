@@ -7,7 +7,7 @@ policytest {
   targets = ["../policies/20_provider_freeze.policy.hcl"]
 }
 
-# ---- hashicorp/aws (cap 6.75.0, tier frozen)
+# ---- hashicorp/aws (cap 6.74.0, tier frozen)
 
 # pass: the cap itself is allowed
 provider "aws" "at_cap" {
@@ -16,7 +16,7 @@ provider "aws" "at_cap" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "aws"
-    version   = "6.75.0"
+    version   = "6.74.0"
     alias     = null
   }
 }
@@ -41,7 +41,7 @@ provider "aws" "above_cap_patch" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "aws"
-    version   = "6.75.1"
+    version   = "6.74.1"
     alias     = null
   }
 }
@@ -54,7 +54,7 @@ provider "aws" "above_cap_minor" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "aws"
-    version   = "6.76.0"
+    version   = "6.75.0"
     alias     = null
   }
 }
@@ -80,7 +80,7 @@ provider "aws" "prerelease_above_cap" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "aws"
-    version   = "6.75.1-beta.1"
+    version   = "6.74.1-beta.1"
     alias     = null
   }
 }
@@ -106,7 +106,7 @@ provider "aws" "aliased_above_cap" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "aws"
-    version   = "6.76.0"
+    version   = "6.75.0"
     alias     = "secondary"
   }
 }
@@ -119,7 +119,7 @@ provider "aws" "renamed_above_cap" {
     namespace = "hashicorp"
     type      = "aws"
     name      = "renamed_aws"
-    version   = "6.76.0"
+    version   = "6.75.0"
     alias     = null
   }
 }
