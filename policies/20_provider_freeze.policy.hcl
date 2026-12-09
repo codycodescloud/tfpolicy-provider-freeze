@@ -20,11 +20,11 @@ policy {
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "= 3.10.0"
+      version = "= 3.9.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "= 5.16.0"
+      version = "= 5.15.0"
     }
     google = {
       source  = "hashicorp/google"
@@ -72,7 +72,7 @@ provider_policy "*" "freeze_hashicorp_aws" {
   }
 }
 
-# Cap 3.10.0, published 2026-09-24T14:34:26Z. Evidence: https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0
+# Cap 3.9.0, published 2026-06-18T21:21:43Z. Evidence: https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.9.0
 provider_policy "*" "freeze_hashicorp_azuread" {
   enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
@@ -83,17 +83,17 @@ provider_policy "*" "freeze_hashicorp_azuread" {
   locals {
     # meta.version is null when no version is resolved. Guard it before calling
     # core::semverconstraint, and never interpolate it directly into a message.
-    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 3.10.0") : false
+    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 3.9.0") : false
     shown   = meta.version != null ? meta.version : "(no version)"
   }
 
   enforce {
     condition     = local.allowed
-    error_message = "azuread is frozen at <= 3.10.0 (released 2026-09-24) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-05, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
+    error_message = "azuread is frozen at <= 3.9.0 (released 2026-06-18) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-09-24, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
   }
 }
 
-# Cap 5.16.0, published 2026-12-03T17:09:09Z. Evidence: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0
+# Cap 5.15.0, published 2026-11-24T00:29:13Z. Evidence: https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.15.0
 provider_policy "*" "freeze_hashicorp_azurerm" {
   enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
@@ -104,13 +104,13 @@ provider_policy "*" "freeze_hashicorp_azurerm" {
   locals {
     # meta.version is null when no version is resolved. Guard it before calling
     # core::semverconstraint, and never interpolate it directly into a message.
-    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 5.16.0") : false
+    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 5.15.0") : false
     shown   = meta.version != null ? meta.version : "(no version)"
   }
 
   enforce {
     condition     = local.allowed
-    error_message = "azurerm is frozen at <= 5.16.0 (released 2026-12-03) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-05, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
+    error_message = "azurerm is frozen at <= 5.15.0 (released 2026-11-24) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-03, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
   }
 }
 

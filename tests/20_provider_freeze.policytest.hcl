@@ -136,7 +136,7 @@ provider "aws" "lookalike_namespace" {
   }
 }
 
-# ---- hashicorp/azuread (cap 3.10.0, tier frozen)
+# ---- hashicorp/azuread (cap 3.9.0, tier frozen)
 
 # pass: the cap itself is allowed
 provider "azuread" "at_cap" {
@@ -145,7 +145,7 @@ provider "azuread" "at_cap" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "azuread"
-    version   = "3.10.0"
+    version   = "3.9.0"
     alias     = null
   }
 }
@@ -170,7 +170,7 @@ provider "azuread" "above_cap_patch" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "azuread"
-    version   = "3.10.1"
+    version   = "3.9.1"
     alias     = null
   }
 }
@@ -183,7 +183,7 @@ provider "azuread" "above_cap_minor" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "azuread"
-    version   = "3.11.0"
+    version   = "3.10.0"
     alias     = null
   }
 }
@@ -209,7 +209,7 @@ provider "azuread" "prerelease_above_cap" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "azuread"
-    version   = "3.10.1-beta.1"
+    version   = "3.9.1-beta.1"
     alias     = null
   }
 }
@@ -235,7 +235,7 @@ provider "azuread" "aliased_above_cap" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "azuread"
-    version   = "3.11.0"
+    version   = "3.10.0"
     alias     = "secondary"
   }
 }
@@ -248,7 +248,7 @@ provider "azuread" "renamed_above_cap" {
     namespace = "hashicorp"
     type      = "azuread"
     name      = "renamed_azuread"
-    version   = "3.11.0"
+    version   = "3.10.0"
     alias     = null
   }
 }
@@ -265,7 +265,7 @@ provider "azuread" "lookalike_namespace" {
   }
 }
 
-# ---- hashicorp/azurerm (cap 5.16.0, tier frozen)
+# ---- hashicorp/azurerm (cap 5.15.0, tier frozen)
 
 # pass: the cap itself is allowed
 provider "azurerm" "at_cap" {
@@ -274,7 +274,7 @@ provider "azurerm" "at_cap" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "azurerm"
-    version   = "5.16.0"
+    version   = "5.15.0"
     alias     = null
   }
 }
@@ -299,7 +299,7 @@ provider "azurerm" "above_cap_patch" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "azurerm"
-    version   = "5.16.1"
+    version   = "5.15.1"
     alias     = null
   }
 }
@@ -312,7 +312,7 @@ provider "azurerm" "above_cap_minor" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "azurerm"
-    version   = "5.17.0"
+    version   = "5.16.0"
     alias     = null
   }
 }
@@ -338,7 +338,7 @@ provider "azurerm" "prerelease_above_cap" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "azurerm"
-    version   = "5.16.1-beta.1"
+    version   = "5.15.1-beta.1"
     alias     = null
   }
 }
@@ -364,7 +364,7 @@ provider "azurerm" "aliased_above_cap" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "azurerm"
-    version   = "5.17.0"
+    version   = "5.16.0"
     alias     = "secondary"
   }
 }
@@ -377,7 +377,7 @@ provider "azurerm" "renamed_above_cap" {
     namespace = "hashicorp"
     type      = "azurerm"
     name      = "renamed_azurerm"
-    version   = "5.17.0"
+    version   = "5.16.0"
     alias     = null
   }
 }

@@ -225,8 +225,9 @@
       "github": "hashicorp/terraform-provider-azurerm",
       "tier": "frozen",
       "status": "verified",
-      "cap": "5.16.0",
-      "cap_released_at": "2026-12-03T17:09:09Z",
+      "cutoff": "2026-12-03T00:00:00Z",
+      "cap": "5.15.0",
+      "cap_released_at": "2026-11-24T00:29:13Z",
       "blocked_versions": [],
       "registry_only": [
         "0.1.0",
@@ -277,19 +278,14 @@
         "1.23.0",
         "1.36.1"
       ],
-      "near_cutoff": [
-        {
-          "version": "5.16.0",
-          "published_at": "2026-12-03T17:09:09Z"
-        }
-      ],
+      "near_cutoff": [],
       "evidence": [
-        "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0",
+        "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.15.0",
         "https://api.github.com/repos/hashicorp/terraform-provider-azurerm/releases",
         "https://registry.terraform.io/v1/providers/hashicorp/azurerm/versions",
         "https://releases.hashicorp.com/terraform-provider-azurerm/index.json"
       ],
-      "verified_at": "2026-12-08T21:39:04Z"
+      "verified_at": "2026-12-08T21:26:42Z"
     },
     {
       "type": "azuread",
@@ -297,20 +293,21 @@
       "github": "hashicorp/terraform-provider-azuread",
       "tier": "frozen",
       "status": "verified",
-      "cap": "3.10.0",
-      "cap_released_at": "2026-09-24T14:34:26Z",
+      "cutoff": "2026-09-24T00:00:00Z",
+      "cap": "3.9.0",
+      "cap_released_at": "2026-06-18T21:21:43Z",
       "blocked_versions": [],
       "registry_only": [
         "0.3.1"
       ],
       "near_cutoff": [],
       "evidence": [
-        "https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0",
+        "https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.9.0",
         "https://api.github.com/repos/hashicorp/terraform-provider-azuread/releases",
         "https://registry.terraform.io/v1/providers/hashicorp/azuread/versions",
         "https://releases.hashicorp.com/terraform-provider-azuread/index.json"
       ],
-      "verified_at": "2026-12-08T21:39:04Z"
+      "verified_at": "2026-12-08T21:26:42Z"
     },
     {
       "type": "vault",
