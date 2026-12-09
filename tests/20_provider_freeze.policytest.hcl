@@ -394,7 +394,7 @@ provider "azurerm" "lookalike_namespace" {
   }
 }
 
-# ---- hashicorp/google (cap 8.12.0, tier frozen)
+# ---- hashicorp/google (cap 8.11.0, tier frozen)
 
 # pass: the cap itself is allowed
 provider "google" "at_cap" {
@@ -403,7 +403,7 @@ provider "google" "at_cap" {
     namespace = "hashicorp"
     type      = "google"
     name      = "google"
-    version   = "8.12.0"
+    version   = "8.11.0"
     alias     = null
   }
 }
@@ -428,7 +428,7 @@ provider "google" "above_cap_patch" {
     namespace = "hashicorp"
     type      = "google"
     name      = "google"
-    version   = "8.12.1"
+    version   = "8.11.1"
     alias     = null
   }
 }
@@ -441,7 +441,7 @@ provider "google" "above_cap_minor" {
     namespace = "hashicorp"
     type      = "google"
     name      = "google"
-    version   = "8.13.0"
+    version   = "8.12.0"
     alias     = null
   }
 }
@@ -467,7 +467,7 @@ provider "google" "prerelease_above_cap" {
     namespace = "hashicorp"
     type      = "google"
     name      = "google"
-    version   = "8.12.1-beta.1"
+    version   = "8.11.1-beta.1"
     alias     = null
   }
 }
@@ -493,7 +493,7 @@ provider "google" "aliased_above_cap" {
     namespace = "hashicorp"
     type      = "google"
     name      = "google"
-    version   = "8.13.0"
+    version   = "8.12.0"
     alias     = "secondary"
   }
 }
@@ -506,7 +506,7 @@ provider "google" "renamed_above_cap" {
     namespace = "hashicorp"
     type      = "google"
     name      = "renamed_google"
-    version   = "8.13.0"
+    version   = "8.12.0"
     alias     = null
   }
 }

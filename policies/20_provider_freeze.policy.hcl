@@ -28,7 +28,7 @@ policy {
     }
     google = {
       source  = "hashicorp/google"
-      version = "= 8.12.0"
+      version = "= 8.11.0"
     }
     random = {
       source  = "hashicorp/random"
@@ -114,7 +114,7 @@ provider_policy "*" "freeze_hashicorp_azurerm" {
   }
 }
 
-# Cap 8.12.0, published 2026-11-17T19:43:15Z. Evidence: https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.12.0
+# Cap 8.11.0, published 2026-11-10T20:55:21Z. Evidence: https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.11.0
 provider_policy "*" "freeze_hashicorp_google" {
   enforcement_level = "mandatory_overridable"
   # Match on namespace and type, not on the block label or meta.source: the local name in
@@ -125,13 +125,13 @@ provider_policy "*" "freeze_hashicorp_google" {
   locals {
     # meta.version is null when no version is resolved. Guard it before calling
     # core::semverconstraint, and never interpolate it directly into a message.
-    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 8.12.0") : false
+    allowed = meta.version != null ? core::semverconstraint(meta.version, "<= 8.11.0") : false
     shown   = meta.version != null ? meta.version : "(no version)"
   }
 
   enforce {
     condition     = local.allowed
-    error_message = "google is frozen at <= 8.12.0 (released 2026-11-17) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-12-05, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
+    error_message = "google is frozen at <= 8.11.0 (released 2026-11-10) after HCSEC-2026-64. Resolved version: ${local.shown}. Versions published on or after 2026-11-17, prereleases and listed backports are not allowed. See https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844 and the README for the exception process."
   }
 }
 

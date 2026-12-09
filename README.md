@@ -79,7 +79,7 @@ The cap is the highest stable release published on GitHub before `2026-12-05T00:
 | `hashicorp/aws` | frozen | 6.75.0 | 2026-12-03 20:03:06 | verified | none | **6.75.0** | [GitHub release](https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.75.0) |
 | `hashicorp/azuread` | frozen | 3.10.0 | 2026-09-24 14:34:26 | verified | none | none | [GitHub release](https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0) |
 | `hashicorp/azurerm` | frozen | 5.16.0 | 2026-12-03 17:09:09 | verified | none | **5.16.0** | [GitHub release](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0) |
-| `hashicorp/google` | frozen | 8.12.0 | 2026-11-17 19:43:15 | verified | none | none | [GitHub release](https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.12.0) |
+| `hashicorp/google` | frozen | 8.11.0 | 2026-11-10 20:55:21 | verified | none | none | [GitHub release](https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.11.0) |
 | `hashicorp/tfe` | frozen | 0.84.0 | 2026-11-12 20:00:02 | verified | none | none | [GitHub release](https://github.com/hashicorp/terraform-provider-tfe/releases/tag/v0.84.0) |
 | `hashicorp/vault` | frozen | 5.14.0 | 2026-11-24 14:19:35 | verified | none | none | [GitHub release](https://github.com/hashicorp/terraform-provider-vault/releases/tag/v5.14.0) |
 <!-- END CAPS -->
